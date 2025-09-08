@@ -1,0 +1,1 @@
+<view><image src="{{a}}" mode="" class="picture1"></image><view class="start"><navigator url="/pages/answer/answer"><text class="text1">开\n始\n答\n题\n</text></navigator></view><view class="exit"><text class="text2">退\n出\n答\n题\n</text></view><view class="title"><text class="text3">银\n信\n文\n化\n答\n题</text></view></view>

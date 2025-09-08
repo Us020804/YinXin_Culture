@@ -1,0 +1,1 @@
+<view><image src="{{a}}"></image><text style="font-size:200%;white-space:pre-wrap;position:absolute;top:400px;left:300px;color:aqua"> 你本次答题得分: {{b}} 分！<view></view> 本次答题正确率: {{c}}%! </text></view>
