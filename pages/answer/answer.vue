@@ -131,11 +131,11 @@ function xz(x){
 function commit(){
 	if(usrans==corans[number])
 	{
-		score.value=score.value+20;
+		score.value=score.value+12.5;
 	}
 	if(number==8){
 		uni.navigateTo({
-					url: `/pages/end/end?endscore=${encodeURIComponent(String(endscore))}`
+					url: `/pages/end/end?endscore=${encodeURIComponent(String(score.value))}`
 				});
 				return;
 	}

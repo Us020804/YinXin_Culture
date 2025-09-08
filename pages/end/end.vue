@@ -1,28 +1,43 @@
 <template>
-  <view>
-    <image src="../../static/J9xjxe1jIg_small.jpg"></image>
-    <text style="font-size: 200%; white-space: pre-wrap; position: absolute; top: 400px; left: 300px; color: aqua;">
-      你本次答题得分: {{ endscore }} 分！<br> 本次答题正确率: {{ endscore }}%!
-    </text>
+  <view class="container">
+    <image src="../../static/背景图片.jpg"></image>
+	<text class="content">你本次答题得分: {{ endscore }} 分！</text>
   </view>
 </template>
 
 <script setup>
-import { ref, onMounted } from 'vue';
+import { ref } from 'vue';
+import { onLoad } from '@dcloudio/uni-app';
 
-const endscore = ref(0);
-
-onMounted(() => {
-  // 获取当前页面栈
-  const pages = uni.getCurrentPages();
-  const currentPage = pages[pages.length - 1];
-  const query = currentPage.options;
-  console.log('Received query:', query);
-  // 确保 endscore 是数字
-  endscore.value = query.endscore ? Number(decodeURIComponent(query.endscore)) : 0;
+const endscore = ref(5);
+onLoad((query) => {
+	endscore.value = query && query.endscore ? Number(decodeURIComponent(String(query.endscore))) : 0;
 });
+	
 </script>
 
 <style lang="scss">
 /* 添加你需要的样式 */
+	.container {
+	  position: relative;
+	  width: 100vw;
+	  height: 100vh;
+	  display: flex;
+	  justify-content: center;
+	  align-items: center;
+	}
+	
+	image {
+	  position: absolute;
+	  width: 100%;
+	  height: 100%;
+	}
+	
+	.content {
+	    font-size: 60rpx;
+	    color :red;
+	    font-weight: bold;
+	    z-index: 2;
+	}
+	
 </style>

@@ -16,7 +16,7 @@ const _sfc_main = {
     const ansc = common_vendor.ref("C.书信");
     const ansd = common_vendor.ref("");
     const xh = common_vendor.ref("第1题");
-    const end = common_vendor.ref("");
+    common_vendor.ref("");
     const endtext = common_vendor.ref("");
     const score = common_vendor.ref(0);
     let xhh = [];
@@ -83,17 +83,14 @@ const _sfc_main = {
       color.value[x] = 1;
     }
     function commit() {
-      if (number == 8) {
-        if (usrans == corans[number]) {
-          score.value = score.value + 20;
-        }
-        end.value = "查看成绩";
-        endtext.value = "本次答题成绩";
-        endscore = score.value;
-        endvisual.value = false;
-      }
       if (usrans == corans[number]) {
-        score.value = score.value + 20;
+        score.value = score.value + 12.5;
+      }
+      if (number == 8) {
+        common_vendor.index.navigateTo({
+          url: `/pages/end/end?endscore=${encodeURIComponent(String(score.value))}`
+        });
+        return;
       }
       number++;
       arr.value = arrr[number];
